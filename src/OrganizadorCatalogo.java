@@ -32,9 +32,27 @@ public class OrganizadorCatalogo {
      */
     public int buscarPorCodigoBinaria(LoteProducto[] catalogoOrdenado, int codigoBuscado) {
         // TODO 2: Implemente aqui la busqueda binaria con inicio, fin y medio.
-        if (catalogoOrdenado == null) {
+        if (catalogoOrdenado == null || catalogoOrdenado.length == 0) {
             return -1;
         }
+
+        int inicio = 0;
+        int fin = catalogoOrdenado.length - 1;
+        LoteProducto clave = new LoteProducto(codigoBuscado, "", 0);
+
+        while (inicio <= fin) {
+            int medio = inicio + (fin - inicio) / 2;
+            int comparacion = catalogoOrdenado[medio].compareTo(clave);
+
+            if (comparacion == 0) {
+                return medio;
+            } else if (comparacion < 0) {
+                inicio = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
+        }
+
         return -1;
     }
 }
