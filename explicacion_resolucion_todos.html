@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación Sumativa Unidad 3 — Resolución de TODOs (CDS-0202)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --border: #cbd5e1;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --success: #15803d;
+      --danger: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 2.5rem 1.25rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.25;
+    }
+
+    .header p {
+      margin: 0.25rem 0;
+      color: #dbeafe;
+      font-size: 0.98rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    main {
+      padding: 2rem 0 3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 0.5rem;
+      font-size: 1.35rem;
+    }
+
+    h3 {
+      color: var(--accent);
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.08rem;
+    }
+
+    .callout {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    .callout.teal {
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 0.75rem 0;
+    }
+
+    code {
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    p code, li code, td code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 600px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .ok {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .not-found {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background: #f8fafc;
+    }
+
+    .stat-box h4 {
+      margin: 0 0 0.4rem;
+      color: var(--primary-dark);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1rem 0 2rem;
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 1.1rem;
+      }
+      .header {
+        padding: 1.75rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Evaluación Sumativa Unidad 3 — Explicación de TODO 1 y TODO 2</h1>
+      <p><strong>Asignatura:</strong> Estructuras de Datos y Algoritmos (<code>CDS-0202</code>)</p>
+      <p><strong>Institución:</strong> ESPAM MFL • Ingeniería en Desarrollo de Software (Modalidad En Línea)</p>
+      <div class="badge-row">
+        <span class="badge">Java</span>
+        <span class="badge">TODO 1: Insertion Sort</span>
+        <span class="badge">TODO 2: Búsqueda Binaria Iterativa</span>
+        <span class="badge">eval_u3_eda_base</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. Contexto y Conjunto de Datos Real</h2>
+      <p>
+        El programa principal <code>src/AppEvaluacionEdaU3.java</code> instancia un catálogo de <strong>7 objetos</strong> de tipo
+        <code>LoteProducto</code> (que implementa <code>Comparable&lt;LoteProducto&gt;</code> comparando el atributo <code>codigo</code>
+        mediante <code>Integer.compare(this.codigo, otro.codigo)</code>).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Índice inicial</th>
+              <th>Código</th>
+              <th>Nombre</th>
+              <th>Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>420</td><td>Cacao Fino</td><td>35</td></tr>
+            <tr><td>1</td><td>115</td><td>Cafe Arabe</td><td>50</td></tr>
+            <tr><td>2</td><td>780</td><td>Camaron Entero</td><td>20</td></tr>
+            <tr><td>3</td><td>230</td><td>Atun Lomo</td><td>40</td></tr>
+            <tr><td>4</td><td>510</td><td>Banano Export</td><td>80</td></tr>
+            <tr><td>5</td><td>105</td><td>Maiz Duro</td><td>65</td></tr>
+            <tr><td>6</td><td>360</td><td>Yuca Fresca</td><td>25</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. TODO 1 — Ordenamiento por Código (Insertion Sort)</h2>
+      <p>
+        En <code>src/OrganizadorCatalogo.java</code>, el método <code>ordenarPorCodigo(LoteProducto[] catalogo)</code> implementa
+        <strong>Insertion Sort (ordenamiento por inserción)</strong> ascendente, modificando el arreglo original <em>in-place</em> y apoyándose
+        en <code>compareTo(...)</code>.
+      </p>
+
+      <div class="callout">
+        <strong>¿Cómo funciona?</strong> El arreglo se divide conceptualmente en una parte izquierda ya ordenada y una parte derecha por procesar.
+        En cada iteración <code>i</code> (desde <code>1</code> hasta <code>length - 1</code>), se guarda <code>clave = catalogo[i]</code>,
+        se desplazan una posición a la derecha todos los elementos anteriores que cumplan <code>catalogo[j].compareTo(clave) &gt; 0</code>,
+        y finalmente se inserta <code>clave</code> en <code>catalogo[j + 1]</code>. Si el arreglo es <code>null</code> o tiene longitud
+        <code>&lt;= 1</code>, retorna inmediatamente.
+      </div>
+
+      <h3>Código implementado</h3>
+      <pre><code>public void ordenarPorCodigo(LoteProducto[] catalogo) {
+    // TODO 1: Implemente aqui el ordenamiento ascendente del arreglo catalogo.
+    if (catalogo == null || catalogo.length &lt;= 1) {
+        return;
+    }
+
+    for (int i = 1; i &lt; catalogo.length; i++) {
+        LoteProducto clave = catalogo[i];
+        int j = i - 1;
+
+        while (j &gt;= 0 &amp;&amp; catalogo[j].compareTo(clave) &gt; 0) {
+            catalogo[j + 1] = catalogo[j];
+            j--;
+        }
+
+        catalogo[j + 1] = clave;
+    }
+}</code></pre>
+
+      <h3>Traza paso a paso con los 7 registros reales</h3>
+      <p>Estado inicial de códigos: <code>[420, 115, 780, 230, 510, 105, 360]</code></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Iteración (<code>i</code>)</th>
+              <th><code>clave</code></th>
+              <th>Comparaciones y desplazamientos</th>
+              <th>Estado resultante del arreglo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><code>115</code> (Cafe Arabe)</td>
+              <td><code>420 &gt; 115</code> → desplaza <code>420</code> a índice 1; inserta <code>115</code> en índice 0.</td>
+              <td><code>[115, 420, 780, 230, 510, 105, 360]</code></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><code>780</code> (Camaron Entero)</td>
+              <td><code>420 &gt; 780</code> es falso → sin desplazamientos; permanece en índice 2.</td>
+              <td><code>[115, 420, 780, 230, 510, 105, 360]</code></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><code>230</code> (Atun Lomo)</td>
+              <td>Desplaza <code>780</code> y <code>420</code>; <code>115 &gt; 230</code> es falso → inserta <code>230</code> en índice 1.</td>
+              <td><code>[115, 230, 420, 780, 510, 105, 360]</code></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><code>510</code> (Banano Export)</td>
+              <td>Desplaza <code>780</code>; <code>420 &gt; 510</code> es falso → inserta <code>510</code> en índice 3.</td>
+              <td><code>[115, 230, 420, 510, 780, 105, 360]</code></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><code>105</code> (Maiz Duro)</td>
+              <td>Desplaza <code>780, 510, 420, 230, 115</code> (5 desplazamientos) → inserta <code>105</code> en índice 0.</td>
+              <td><code>[105, 115, 230, 420, 510, 780, 360]</code></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><code>360</code> (Yuca Fresca)</td>
+              <td>Desplaza <code>780, 510, 420</code> (3 desplazamientos); <code>230 &gt; 360</code> es falso → inserta <code>360</code> en índice 3.</td>
+              <td><code>[105, 115, 230, 360, 420, 510, 780]</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. TODO 2 — Búsqueda Binaria Iterativa</h2>
+      <p>
+        El método <code>buscarPorCodigoBinaria(LoteProducto[] catalogoOrdenado, int codigoBuscado)</code> busca un lote sobre el arreglo
+        previamente ordenado en <code>O(log n)</code>.
+      </p>
+
+      <div class="callout teal">
+        <strong>Variables de control:</strong>
+        <ul>
+          <li><code>inicio</code>: límite inferior del rango de búsqueda (inicia en <code>0</code>).</li>
+          <li><code>fin</code>: límite superior del rango de búsqueda (inicia en <code>catalogoOrdenado.length - 1</code>).</li>
+          <li><code>medio = inicio + (fin - inicio) / 2</code>: índice central que divide el rango en dos mitades evitando desbordamiento de enteros.</li>
+        </ul>
+      </div>
+
+      <h3>Código implementado</h3>
+      <pre><code>public int buscarPorCodigoBinaria(LoteProducto[] catalogoOrdenado, int codigoBuscado) {
+    // TODO 2: Implemente aqui la busqueda binaria con inicio, fin y medio.
+    if (catalogoOrdenado == null || catalogoOrdenado.length == 0) {
+        return -1;
+    }
+
+    int inicio = 0;
+    int fin = catalogoOrdenado.length - 1;
+    LoteProducto clave = new LoteProducto(codigoBuscado, "", 0);
+
+    while (inicio &lt;= fin) {
+        int medio = inicio + (fin - inicio) / 2;
+        int comparacion = catalogoOrdenado[medio].compareTo(clave);
+
+        if (comparacion == 0) {
+            return medio;
+        } else if (comparacion &lt; 0) {
+            inicio = medio + 1;
+        } else {
+            fin = medio - 1;
+        }
+    }
+
+    return -1;
+}</code></pre>
+
+      <h3>Traza 1: Búsqueda de código existente (<code>360</code>)</h3>
+      <p>Arreglo ordenado: <code>[105, 115, 230, 360, 420, 510, 780]</code></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Iteración</th>
+              <th><code>inicio</code></th>
+              <th><code>fin</code></th>
+              <th><code>medio</code></th>
+              <th><code>catalogoOrdenado[medio]</code></th>
+              <th>Comparación (<code>compareTo</code>)</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>0</td>
+              <td>6</td>
+              <td>3</td>
+              <td><code>360</code> (Yuca Fresca)</td>
+              <td><code>0</code> (igual)</td>
+              <td class="ok">Encontrado → retorna 3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Traza 2: Búsqueda de código inexistente (<code>999</code>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Iteración</th>
+              <th><code>inicio</code></th>
+              <th><code>fin</code></th>
+              <th><code>medio</code></th>
+              <th><code>catalogoOrdenado[medio]</code></th>
+              <th>Comparación (<code>compareTo</code>)</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>0</td>
+              <td>6</td>
+              <td>3</td>
+              <td><code>360</code> (Yuca Fresca)</td>
+              <td><code>&lt; 0</code> (360 &lt; 999)</td>
+              <td><code>inicio = 3 + 1 = 4</code></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>4</td>
+              <td>6</td>
+              <td>5</td>
+              <td><code>510</code> (Banano Export)</td>
+              <td><code>&lt; 0</code> (510 &lt; 999)</td>
+              <td><code>inicio = 5 + 1 = 6</code></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>6</td>
+              <td>6</td>
+              <td>6</td>
+              <td><code>780</code> (Camaron Entero)</td>
+              <td><code>&lt; 0</code> (780 &lt; 999)</td>
+              <td><code>inicio = 6 + 1 = 7</code></td>
+            </tr>
+            <tr>
+              <td>Fin</td>
+              <td>7</td>
+              <td>6</td>
+              <td>—</td>
+              <td>—</td>
+              <td><code>inicio &gt; fin</code></td>
+              <td class="not-found">No encontrado → retorna -1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Análisis de Complejidad Temporal y Espacial</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Algoritmo</th>
+              <th>Mejor caso</th>
+              <th>Caso promedio</th>
+              <th>Peor caso</th>
+              <th>Complejidad espacial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TODO 1:</strong> Insertion Sort (<code>ordenarPorCodigo</code>)</td>
+              <td><code>O(n)</code></td>
+              <td><code>O(n²)</code></td>
+              <td><code>O(n²)</code></td>
+              <td><code>O(1)</code> (in-place)</td>
+            </tr>
+            <tr>
+              <td><strong>TODO 2:</strong> Búsqueda Binaria Iterativa (<code>buscarPorCodigoBinaria</code>)</td>
+              <td><code>O(1)</code></td>
+              <td><code>O(log n)</code></td>
+              <td><code>O(log n)</code></td>
+              <td><code>O(1)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. Salida Real de Consola Verificada</h2>
+      <p>Comandos ejecutados según <code>README.md</code>:</p>
+      <pre><code>javac -encoding UTF-8 -d bin src/*.java
+java -cp bin AppEvaluacionEdaU3</code></pre>
+      <p>Salida literal obtenida (código de salida <code>0</code>):</p>
+      <pre><code>Catalogo procesado:
+Lote{codigo=105, nombre='Maiz Duro', stock=65}
+Lote{codigo=115, nombre='Cafe Arabe', stock=50}
+Lote{codigo=230, nombre='Atun Lomo', stock=40}
+Lote{codigo=360, nombre='Yuca Fresca', stock=25}
+Lote{codigo=420, nombre='Cacao Fino', stock=35}
+Lote{codigo=510, nombre='Banano Export', stock=80}
+Lote{codigo=780, nombre='Camaron Entero', stock=20}
+Busqueda codigo 360: indice 3
+Busqueda codigo 999: indice -1</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>6. Conclusiones</h2>
+      <div class="grid-2">
+        <div class="stat-box">
+          <h4>Ordenamiento eficiente para conjuntos pequeños</h4>
+          <p>
+            Insertion Sort resulta claro, estable y trabaja <em>in-place</em> con espacio <code>O(1)</code>.
+            Al utilizar <code>compareTo(...)</code> de <code>LoteProducto</code>, respeta el contrato de <code>Comparable</code>
+            y deja los 7 lotes correctamente ordenados por código.
+          </p>
+        </div>
+        <div class="stat-box">
+          <h4>Búsqueda logarítmica verificada</h4>
+          <p>
+            Una vez ordenado el arreglo, la búsqueda binaria iterativa reduce a la mitad el espacio de búsqueda en cada paso
+            (<code>O(log n)</code>) y usa espacio constante <code>O(1)</code>, encontrando el código <code>360</code> en el índice
+            <code>3</code> en una sola iteración y descartando el código <code>999</code> con <code>-1</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Generado mediante la skill <code>explicar-resolucion-todos</code> • Evaluación Sumativa Unidad 3 (CDS-0202)
+  </footer>
+</body>
+</html>
